@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using net_app.Models;
 
 namespace net_app.Data;
@@ -6,7 +7,7 @@ public static class DbSeeder
 {
     public static async Task SeedAsync(AppDbContext db)
     {
-        if (db.Products.Any())
+        if (await db.Products.AnyAsync())
             return;
 
         db.Products.AddRange(

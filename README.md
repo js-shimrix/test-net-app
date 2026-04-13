@@ -1,5 +1,15 @@
 # net-app
 
+## Getting Started
+
+After cloning, restore NuGet packages before running or opening the project in an IDE:
+
+```bash
+dotnet restore
+```
+
+Run this again whenever you add or update a package in `.csproj`. Without it, the IDE linter won't resolve dependencies and will show false errors.
+
 ## Database Migrations
 
 Use the `migrate` Docker Compose service to manage EF Core migrations without any local .NET tooling setup:
