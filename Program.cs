@@ -11,8 +11,11 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
-if (await ManageRunner.TryRunAsync(args, app.Services))
+if (args.FirstOrDefault() == "manage")
+{
+    await ManageRunner.TryRunAsync(args, app.Services);
     return;
+}
 
 if (!app.Environment.IsDevelopment())
 {

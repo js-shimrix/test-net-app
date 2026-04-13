@@ -5,7 +5,7 @@ namespace net_app.Management.Commands;
 
 public class Migrate : IManageCommand
 {
-    public async Task RunAsync(IServiceProvider services)
+    public async Task RunAsync(IServiceProvider services, string[] args)
     {
         var db = services.GetRequiredService<AppDbContext>();
         Console.WriteLine("Applying migrations...");
