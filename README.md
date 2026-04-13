@@ -25,7 +25,11 @@ The service requires the `db` container to be running (`docker compose up -d db`
 Run a management command instead of starting the web server:
 
 ```bash
+# Locally
 dotnet run manage <command> [args]
+
+# Via Docker
+docker compose run web dotnet run manage <command> [args]
 ```
 
 | Command | Description |
