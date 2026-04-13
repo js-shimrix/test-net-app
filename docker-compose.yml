@@ -26,5 +26,19 @@ services:
     depends_on:
       - db
 
+  migrate:
+    build:
+      context: .
+      target: dev
+    working_dir: /src
+    volumes:
+      - .:/src
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    entrypoint: ["sh", "-c", "dotnet restore -v q && dotnet ef $@", "--"]
+    profiles: ["tools"]
+    depends_on:
+      - db
+
 volumes:
   pgdata:

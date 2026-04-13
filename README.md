@@ -1,5 +1,25 @@
 # net-app
 
+## Database Migrations
+
+Use the `migrate` Docker Compose service to manage EF Core migrations without any local .NET tooling setup:
+
+```bash
+# Generate a new migration
+docker compose run migrate migrations add <MigrationName>
+
+# Apply migrations
+docker compose run migrate database update
+
+# List migrations
+docker compose run migrate migrations list
+
+# Remove last migration
+docker compose run migrate migrations remove
+```
+
+The service requires the `db` container to be running (`docker compose up -d db`). Generated migration files are written directly to your local `./Migrations` folder via the bind mount.
+
 ## Management Commands
 
 Run a management command instead of starting the web server:
